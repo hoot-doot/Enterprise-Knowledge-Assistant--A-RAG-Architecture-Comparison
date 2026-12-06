@@ -1,0 +1,34 @@
+services:
+  api:
+    build: .
+    container_name: insightgraph-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env
+    environment:
+      - DATASET_PATH=/dataset
+      - VECTOR_DB_PATH=/app/storage/chroma_db
+      - GRAPH_DB_PATH=/app/storage/knowledge_graph.graphml
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - ../EnterpriseRAG-Bench-main:/dataset:ro
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  frontend:
+    build: .
+    container_name: insightgraph-ui
+    ports:
+      - "8501:8501"
+    env_file:
+      - ../.env
+    environment:
+      - INSIGHTGRAPH_USE_HTTP=1
+      - API_BASE_URL=http://api:8000
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+    depends_on:
+      - api
+    command: ["streamlit", "run", "app/frontend/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]

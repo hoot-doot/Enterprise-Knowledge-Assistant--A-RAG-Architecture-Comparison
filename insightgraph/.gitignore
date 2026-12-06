@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+storage/chroma_db/
+storage/*.graphml
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.jsonl
+data/processed/*.json
+data/evaluation/*.jsonl
+data/evaluation/*.json
+data/evaluation/*.csv
+.DS_Store
